@@ -1,7 +1,8 @@
 // Simplified Service Worker for PWA functionality
-const CACHE_NAME = 'school-lunch-v14-single-school';
+const CACHE_NAME = 'school-lunch-v15-timetable';
 const urlsToCache = [
   '/app.js',
+  '/timetable.js',
   '/manifest.json',
   '/app-icon.png',
   '/app-icon-192.png',
@@ -54,7 +55,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Keep UI code fresh so installed users see design and bug fixes immediately.
-  if (url.pathname === '/app.js' || url.pathname === '/styles.css') {
+  if (['/app.js', '/timetable.js', '/styles.css'].includes(url.pathname)) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' }).catch((error) => {
         console.log('Asset fetch failed:', error);

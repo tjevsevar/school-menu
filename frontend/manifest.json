@@ -1,7 +1,7 @@
 {
   "name": "Šolski Jedilnik - OŠ Trbovlje",
   "short_name": "Jedilnik",
-  "description": "Hitro preverjanje današnjega šolskega jedilnika",
+  "description": "Šolski jedilnik, urniki in nadomeščanja OŠ Trbovlje",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#E8F2FB",

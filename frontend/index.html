@@ -13,8 +13,9 @@
     <link rel="apple-touch-icon" href="app-icon.png">
     <link rel="icon" type="image/png" href="app-icon.png">
 
-    <link rel="stylesheet" href="styles.css?v=20261020-single-school">
-    <script src="app.js?v=20261020-single-school" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261128-timetable">
+    <script src="app.js?v=20261128-timetable" defer></script>
+    <script src="timetable.js?v=20261128-timetable" defer></script>
 </head>
 
 <body class="app-body">
@@ -24,11 +25,17 @@
                 <div class="brand-mark" aria-hidden="true">J</div>
                 <div>
                     <p class="brand-kicker">OŠ Trbovlje</p>
-                    <h1>Jedilnik</h1>
+                    <h1 id="appTitle">Jedilnik</h1>
                 </div>
             </div>
         </header>
 
+        <nav class="app-tabs" role="tablist" aria-label="Vsebina aplikacije">
+            <button type="button" role="tab" id="menuTab" aria-selected="true" aria-controls="menuView">Jedilnik</button>
+            <button type="button" role="tab" id="timetableTab" aria-selected="false" aria-controls="timetableView" tabindex="-1">Urniki</button>
+        </nav>
+
+        <div id="menuView" role="tabpanel" aria-labelledby="menuTab">
         <section class="today-panel" aria-labelledby="todayTitle">
             <div class="today-copy">
                 <p class="today-label" id="dayContext">Danes</p>
@@ -72,6 +79,49 @@
                 <h2>Kaj pomenijo črke?</h2>
                 <p>To so alergeni. Dotakni se oznake pri jedi, če te zanima več.</p>
             </div>
+        </section>
+
+        </div>
+
+        <section id="timetableView" role="tabpanel" aria-labelledby="timetableTab" hidden>
+            <div class="timetable-controls">
+                <div class="timetable-selectors">
+                    <div class="timetable-field">
+                        <label for="timetableViewType">Prikaži urnik za</label>
+                        <select id="timetableViewType">
+                            <option value="razredi">Oddelki</option>
+                            <option value="ucilnice">Učilnice</option>
+                            <option value="interesne_dejavnosti">Dejavnosti</option>
+                        </select>
+                    </div>
+                    <div class="timetable-field">
+                        <label id="timetableEntityLabel" for="timetableEntity">Oddelek</label>
+                        <select id="timetableEntity" disabled><option>Nalagam...</option></select>
+                    </div>
+                </div>
+                <div class="timetable-week-navigation">
+                    <button type="button" id="timetablePrevious" class="week-button" aria-label="Prejšnji teden" disabled>←</button>
+                    <div class="timetable-field">
+                        <label for="timetableWeek">Teden</label>
+                        <select id="timetableWeek" disabled><option>Nalagam...</option></select>
+                    </div>
+                    <button type="button" id="timetableNext" class="week-button" aria-label="Naslednji teden" disabled>→</button>
+                </div>
+                <div class="timetable-actions">
+                    <button type="button" id="timetableCurrent" class="week-button">Ta teden</button>
+                    <button type="button" id="timetableOverview" class="week-button" aria-pressed="false">Ves teden</button>
+                    <button type="button" id="timetableRefresh" class="week-button">Osveži</button>
+                </div>
+                <a id="timetableSource" class="timetable-source" href="https://www.ostrbovlje.si/ucenci/urniki" target="_blank" rel="noopener noreferrer">Uradni urnik in nadomeščanja ↗</a>
+                <p class="timetable-hint">Prikazane so vse objavljene skupine. Nadomeščanja in druge spremembe so označene pri urah.</p>
+            </div>
+            <div id="timetableWeekdays" class="weekday-strip timetable-weekdays" aria-label="Izbira dneva urnika"></div>
+            <p id="timetableStatus" class="timetable-status" role="status"></p>
+            <div id="timetableContent" aria-live="polite" aria-busy="false"></div>
+            <details id="timetableNotes" class="timetable-notes" hidden>
+                <summary>Obvestila šole za ta teden</summary>
+                <p id="timetableNotesText"></p>
+            </details>
         </section>
 
         <footer class="app-footer">

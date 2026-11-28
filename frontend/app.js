@@ -77,7 +77,7 @@
 
   function highlightWeekday(documentRef, date = new Date()) {
     const weekdayIndex = date.getDay() - 1;
-    const weekdayItems = documentRef.querySelectorAll('.weekday-strip button');
+    const weekdayItems = documentRef.querySelectorAll('#weekdayStrip button');
     weekdayItems.forEach((item) => item.classList.remove('is-today'));
     if (weekdayIndex >= 0 && weekdayIndex < weekdayItems.length) {
       weekdayItems[weekdayIndex].classList.add('is-today');
@@ -86,7 +86,7 @@
 
   function selectWeekday(documentRef, date = new Date()) {
     const weekdayIndex = date.getDay() - 1;
-    const weekdayItems = documentRef.querySelectorAll('.weekday-strip button');
+    const weekdayItems = documentRef.querySelectorAll('#weekdayStrip button');
     weekdayItems.forEach((item) => item.classList.remove('is-selected'));
     if (weekdayIndex >= 0 && weekdayIndex < weekdayItems.length) {
       weekdayItems[weekdayIndex].classList.add('is-selected');
@@ -675,7 +675,7 @@
   }
 
   function setupWeekdayButtons(documentRef = document) {
-    const buttons = documentRef.querySelectorAll('.weekday-strip button');
+    const buttons = documentRef.querySelectorAll('#weekdayStrip button');
     buttons.forEach((button) => {
       button.addEventListener('click', async () => {
         const weekday = Number(button.dataset.weekday);

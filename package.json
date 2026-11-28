@@ -8,7 +8,7 @@
     "dev": "python3 backend/app.py",
     "build": "echo 'Static site - no build needed'",
     "test": "npm run test:menu && python3 -m pytest backend && npm --prefix frontend test",
-    "test:menu": "node netlify/tests/menu.test.js"
+    "test:menu": "node netlify/tests/menu.test.js && node netlify/tests/timetable.test.js"
   },
   "dependencies": {
     "cheerio": "1.0.0-rc.12"

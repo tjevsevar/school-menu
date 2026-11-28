@@ -7,6 +7,8 @@ from flask import Flask, send_from_directory, jsonify, request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import os
+import json
+import subprocess
 
 # Import from same directory
 from school_lunch_checker import LunchMenuChecker
@@ -89,6 +91,33 @@ def get_menu():
         return jsonify(response_data)
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
+
+
+@app.route("/api/timetable")
+def get_timetable():
+    """Use the production timetable parser for the local Flask preview too."""
+    script = os.path.join(
+        os.path.dirname(frontend_dir), "netlify", "functions", "timetable.js"
+    )
+    try:
+        result = subprocess.run(
+            ["node", script, json.dumps(dict(request.args))],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=40,
+        )
+        response = json.loads(result.stdout)
+        return app.response_class(
+            response["body"],
+            status=response["statusCode"],
+            headers=response["headers"],
+        )
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+        return (
+            jsonify({"success": False, "error": "Urnika trenutno ni mogoče naložiti."}),
+            502,
+        )
 
 
 if __name__ == "__main__":

@@ -325,9 +325,9 @@ async function testFetchFlow() {
     };
   };
 
-  await app.fetchMenuInfo(documentRef, fetchMock);
+  await app.fetchMenuInfo(documentRef, fetchMock, new Date(2026, 0, 9, 12));
 
-  assert.deepEqual(calls, [['/api/menu', { cache: 'no-store' }]]);
+  assert.deepEqual(calls, [['/api/menu?test_date=2026-01-09', { cache: 'no-store' }]]);
   assert.equal(
     documentRef.getElementById('menuDateRange').textContent,
     'Jedilnik 12.1.–16.1. 2026'

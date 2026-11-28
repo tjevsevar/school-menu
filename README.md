@@ -154,6 +154,24 @@ All checks must pass before code can be merged. Tests run automatically in GitHu
 
 ## How It Works
 
+### Timetables
+
+The **Urniki** tab reads the public eAsistent timetable linked from
+[Učenci → Urniki](https://www.ostrbovlje.si/ucenci/urniki). It supports departments,
+rooms and activities, all published weeks, individual weekdays and a whole-week
+view. The last entity selection is stored on the device. `/#urniki` opens this tab
+directly. Changes, cancelled lessons and parallel groups retain their source labels.
+
+`/api/timetable` discovers the current public embed from the school's page on
+each request, then parses its HTML and the same week endpoint used by eAsistent.
+It validates entity/week selections, exposes only timetable entities (no pupil
+identifiers), and never falls back to a different entity or week. Requests have
+timeouts, errors clear the previous timetable, and API responses are not cached.
+The source link remains available if the provider is unavailable or changes markup.
+
+The local Flask route invokes the same Node parser as Netlify. Run `npm ci` in the
+repository root before starting Flask; Node.js 20 or later must be on `PATH`.
+
 1. **Fetches the main menu page** from https://ostrbovlje.si/prehrana/
 2. **Identifies the current week's menu** by parsing date ranges in menu links
 3. **Downloads the current week's detailed menu**

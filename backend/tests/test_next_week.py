@@ -5,6 +5,8 @@ from unittest.mock import Mock
 import importlib
 from pathlib import Path
 import sys
+import json
+import subprocess
 
 import pytest
 import requests
@@ -100,3 +102,41 @@ def test_flask_next_week_route(monkeypatch, today, expected):
     result = app_module.app.test_client().get(f"/api/menu?week=next&test_date={today}")
     assert result.status_code == 200
     checker.get_week_menu.assert_called_once_with(expected)
+
+
+@pytest.mark.parametrize("status", [200, 400, 502])
+def test_local_timetable_uses_production_parser(monkeypatch, status):
+    body = json.dumps({"success": status == 200, "message": "urnik"})
+    runner = Mock(
+        return_value=Mock(
+            stdout=json.dumps(
+                {
+                    "statusCode": status,
+                    "body": body,
+                    "headers": {"Content-Type": "application/json"},
+                }
+            )
+        )
+    )
+    monkeypatch.setattr(app_module.subprocess, "run", runner)
+    result = app_module.app.test_client().get(
+        "/api/timetable?view=razredi&entity=829882&week=14"
+    )
+    assert result.status_code == status
+    assert result.get_data(as_text=True) == body
+    args = runner.call_args.args[0]
+    assert args[0] == "node"
+    assert args[1].endswith("netlify/functions/timetable.js")
+    assert json.loads(args[2]) == {
+        "view": "razredi",
+        "entity": "829882",
+        "week": "14",
+    }
+
+
+def test_local_timetable_timeout(monkeypatch):
+    runner = Mock(side_effect=subprocess.TimeoutExpired("node", 40))
+    monkeypatch.setattr(app_module.subprocess, "run", runner)
+    result = app_module.app.test_client().get("/api/timetable")
+    assert result.status_code == 502
+    assert result.json["success"] is False
