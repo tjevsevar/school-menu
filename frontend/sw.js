@@ -1,5 +1,5 @@
 // Simplified Service Worker for PWA functionality
-const CACHE_NAME = 'school-lunch-v15-timetable';
+const CACHE_NAME = 'school-lunch-v16-select-spacing';
 const urlsToCache = [
   '/app.js',
   '/timetable.js',

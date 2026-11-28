@@ -146,16 +146,30 @@
     min-width: 0;
     width: 100%;
     min-height: 46px;
-    padding: 10px;
+    padding: 10px 44px 10px 14px;
+    -webkit-appearance: none;
+    appearance: none;
     border: 1px solid rgba(79, 112, 153, 0.22);
     border-radius: 14px;
     color: var(--ink);
     background: var(--surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23304c6a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 12px 8px;
     font: inherit;
     font-size: 1rem;
     font-weight: 600;
 }
 .timetable-field option { background: #f6faff; color: var(--ink); }
+@media (forced-colors: active) {
+    .timetable-field select {
+        -webkit-appearance: auto;
+        appearance: auto;
+        background-image: none;
+        padding-right: 14px;
+    }
+}
 .timetable-week-navigation { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; align-items: end; }
 .timetable-week-navigation button { min-height: 46px; padding-inline: 8px; font-size: 1.2rem; }
 .timetable-actions { display: flex; gap: 8px; flex-wrap: wrap; }
